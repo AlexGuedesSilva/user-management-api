@@ -1,0 +1,38 @@
+﻿spring:
+  application:
+    name: user-management-api-v2
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        ddl-auto: validate
+        format_sql: true
+
+server:
+  port: ${SERVER_PORT:8081}
+
+jwt:
+  secret: ${JWT_SECRET:minha-chave-super-segura-com-32-caracteres}
+  expiration-ms: ${JWT_EXPIRATION_MS:900000}
+
+app:
+  auth:
+    refresh-token-ttl: ${APP_AUTH_REFRESH_TOKEN_TTL:7d}
+  login-protection:
+    redis-enabled: ${APP_LOGIN_PROTECTION_REDIS_ENABLED:true}
+    max-attempts: ${APP_LOGIN_PROTECTION_MAX_ATTEMPTS:5}
+    attempt-window: ${APP_LOGIN_PROTECTION_ATTEMPT_WINDOW:1m}
+    block-duration: ${APP_LOGIN_PROTECTION_BLOCK_DURATION:5m}
+  rate-limit:
+    redis-enabled: ${APP_RATE_LIMIT_REDIS_ENABLED:true}
+    login:
+      capacity: ${APP_RATE_LIMIT_LOGIN_CAPACITY:5}
+      refill-tokens: ${APP_RATE_LIMIT_LOGIN_REFILL_TOKENS:5}
+      refill-duration: ${APP_RATE_LIMIT_LOGIN_REFILL_DURATION:1m}
+
+logging:
+  level:
+    org.springframework.security: INFO

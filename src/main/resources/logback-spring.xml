@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <springProperty scope="context" name="appName" source="spring.application.name" defaultValue="user-management-api"/>
+    <springProperty scope="context" name="appEnvironment" source="app.environment" defaultValue="local"/>
+
+    <contextName>${appName}</contextName>
+    <property scope="context" name="environment" value="${appEnvironment}"/>
+
+    <springProfile name="local">
+        <appender name="PRETTY_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+                <pattern>%clr(%d{HH:mm:ss.SSS}){faint} %highlight(%-5level) %clr([%thread]){faint} %clr(%logger{36}){cyan} %clr([req:%X{request_id:-none}]){magenta} %clr([ip:%X{client_ip:-unknown}]){yellow} %clr(-){faint} %msg %clr(%kvp){faint}%n%wEx</pattern>
+            </encoder>
+        </appender>
+
+        <root level="INFO">
+            <appender-ref ref="PRETTY_CONSOLE" />
+        </root>
+    </springProfile>
+
+    <springProfile name="!local">
+        <appender name="JSON_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder class="com.alexguedes.usermanagement.infrastructure.logging.FlatteningJsonEncoder">
+                <withSequenceNumber>false</withSequenceNumber>
+                <withNanoseconds>false</withNanoseconds>
+                <withMessage>false</withMessage>
+                <withFormattedMessage>true</withFormattedMessage>
+                <withArguments>false</withArguments>
+                <withMDC>true</withMDC>
+                <withKVPList>true</withKVPList>
+                <withContext>true</withContext>
+            </encoder>
+        </appender>
+
+        <root level="INFO">
+            <appender-ref ref="JSON_CONSOLE" />
+        </root>
+    </springProfile>
+
+</configuration>
